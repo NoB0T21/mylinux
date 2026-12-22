@@ -24,6 +24,7 @@ void print_echo_e(const char *s) {
         }
     }
     putchar('\n');
+    return;
 }
 
 void command_echo(int argc, char *argv[]){
@@ -32,15 +33,18 @@ void command_echo(int argc, char *argv[]){
     if(strcmp(argv[1],"-n")==0){
         i=2;
         newline = 0;
+        printf("\033[32m");
     } else if (strcmp(argv[1],"-e")==0) {
         i=2;
         newline = 2;
     }
-
+    int first = i;
     for (; i < argc; i++) {
+        if(i>first)putchar(' ');
+        
         if(newline==2) print_echo_e(argv[i]);
         else fputs(argv[i], stdout);
-        newline = 0;
+        printf("\033[0m");
     }
     if (newline) {
         putchar('\n');

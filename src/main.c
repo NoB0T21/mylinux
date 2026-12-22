@@ -4,7 +4,7 @@
 
 int main(int argc, char *argv[]) {
     if(argc<2){
-        printf("Usage: mylinux <command> [arguments]\n");
+        printf("\033[33mUsage: mylinux <command> [arguments]\033[0m\n");
         return 1;
     }
 
@@ -12,7 +12,7 @@ int main(int argc, char *argv[]) {
         command_echo(argc-1, argv+1 );
     }
     else{
-        printf("Unknown command %s\n", argv[1]);
+        printf("\033[31mUnknown command %s\033[0m\n", argv[1]);
         return 1;
     }
 
