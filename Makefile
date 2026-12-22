@@ -4,6 +4,7 @@ CFLAGS = -Wall -Wextra -g -Iinclude
 
 SRC = src/main.c \
       src/echo.c \
+      src/cat.c \
 
 TARGET = build/mylinux
 
